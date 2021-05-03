@@ -1,1 +1,1 @@
-team-10 wifi입니다 ✨
+team-10 wiki입니다 ✨
