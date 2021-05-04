@@ -10,10 +10,10 @@ code
 
 ```json
 {
-	name: 
-	email:
-	userId:
-	token:
+    name: 
+    email:
+    userId:
+    token:
 }
 ```
 
@@ -50,16 +50,16 @@ header
 
 ```json
 [
-	{
-		id: 1,
-		name: 김광진,
-		AVG: 3.2
-	},
-	{
-		id: 2,
-		name: 류현진,
-		AVG: 3.3
-	}
+    {
+        id: 1,
+        name: 김광진,
+        AVG: 3.2
+    },
+    {
+        id: 2,
+	name: 류현진,
+	AVG: 3.3
+    }
 ]
 ```
 
@@ -82,14 +82,14 @@ header
 
 ```json
 [
-	{
-		homeTeamName: marvel,
-		awayTeamName: tigers
-	},
-	{
-		homeTeamName: tigers,
-		awayTeamName: twins
-	}
+    {
+	homeTeamName: marvel,
+	awayTeamName: tigers
+    },
+    {
+	homeTeamName: tigers,
+	awayTeamName: twins
+    }
 ]
 ```
 
@@ -112,33 +112,33 @@ header
 
 ```json
 {
-	playTeam: captin,
-	roundInfo: {
-			round: 2,
-			strike: 1,
-			ball: 2,
-			out: 1,
-			1B: true,
-			2B: false,
-			3B: true
-		},
-	후공homeTeam: {
-		teamName: captin,
-		score: 1
-		pitcher: {
-				name: 최동원,
-				pit: 39
-			},
-		hitter: {
-				name: 류현진,
-				AVG: 0.312,
-				TPA: 2,
-				hits(안타): 1
-			},
-		isOffense: true
+    playTeam: captin,
+    roundInfo: {
+        round: 2,
+	strike: 1,
+	ball: 2,
+	out: 1,
+	1B: true,
+	2B: false,
+	3B: true
+    },
+    후공homeTeam: {
+	teamName: captin,
+	score: 1
+	pitcher: {
+	    name: 최동원,
+	    pit: 39
 	},
-	선공awayTeam: {	},
-	story: [볼(오래됨), 스트라이크]
+	hitter: {
+	    name: 류현진,
+	    AVG: 0.312,
+	    TPA: 2,
+	    hits(안타): 1
+	},
+	isOffense: true
+    },
+    선공awayTeam: {	},
+    story: [볼(오래됨), 스트라이크]
 }
 ```
 
@@ -186,14 +186,14 @@ header
 
 ```json
 {
-	homeTeam: {
-				teamName: marvel,
-				scores: [1, 0, 0, 0]
-				},
-	awayTeam: {
-				teamName: captin,
-				scores: [1, 2, 2]
-				},
+    homeTeam: {
+	teamName: marvel,
+	scores: [1, 0, 0, 0]
+    },
+    awayTeam: {
+	teamName: captin,
+	scores: [1, 2, 2]
+    },
 }
 ```
 
@@ -216,20 +216,20 @@ header
 
 ```json
 [
-	{
-		id: 1,
-		name: 김광진,
-		TPA(타석): 1,
-		hits: 1,
-		out: 0
-	},
-	{
-		id: 2,
-		name: 류현진,
-		TPA(타석): 1,
-		hits: 0,
-		out: 1
-	}
+    {
+	id: 1,
+	name: 김광진,
+	TPA(타석): 1,
+	hits: 1,
+	out: 0
+    },
+    {
+	id: 2,
+	name: 류현진,
+	TPA(타석): 1,
+	hits: 0,
+	out: 1
+    }
 ]
 ```
 
