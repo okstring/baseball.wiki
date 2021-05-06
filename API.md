@@ -118,9 +118,9 @@ header
 	strike: 1,
 	ball: 2,
 	out: 1,
-	1B: true,
-	2B: false,
-	3B: true
+	firstBase: true,
+	secondBase: false,
+	thirdBase: true
     },
     후공homeTeam: {
 	teamName: captin,
