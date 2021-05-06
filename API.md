@@ -44,7 +44,7 @@ header
 
 ### get 선수목록
 
-`ip/{teamName}`
+`ip/members/{teamName}`
 
 #### res
 
@@ -53,12 +53,12 @@ header
     {
         id: 1,
         name: 김광진,
-        AVG: 3.2
+        AVG: 0.32
     },
     {
         id: 2,
 	name: 류현진,
-	AVG: 3.3
+	AVG: 0.33
     }
 ]
 ```
