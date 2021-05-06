@@ -154,7 +154,7 @@ header
 	secondBase: false,
 	thirdBase: true
     },
-    OffenceTeam: {
+    offenceTeam: {
 	teamName: captin,
 	score: 1
 	hitter: {
