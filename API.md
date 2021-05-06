@@ -140,6 +140,40 @@ header
     선공awayTeam: {	},
     story: [볼(오래됨), 스트라이크]
 }
+
+
+
+{
+    playTeam: captin,
+    roundInfo: {
+        round: 2,
+	strike: 1,
+	ball: 2,
+	out: 1,
+	firstBase: true,
+	secondBase: false,
+	thirdBase: true
+    },
+    OffenceTeam: {
+	teamName: captin,
+	score: 1
+	hitter: {
+	    name: 류현진,
+	    AVG: 0.312,
+	    TPA: 2,
+	    hits(안타): 1
+	}
+    },
+    defenseTeam: {
+        teamName: Marvel,
+	score: 5
+	pitcher: {
+	    name: 최동원,
+	    pit: 39
+	}
+    },
+    story: [볼(오래됨), 스트라이크]
+}
 ```
 
 ### error
