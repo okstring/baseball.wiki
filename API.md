@@ -99,7 +99,7 @@ header
 
 
 
-### patch 게임 시작
+### get 게임 시작
 
 `ip/games/{teamName}`
 
