@@ -30,7 +30,7 @@ code
 #### req
 
 header
-`authorization: bearer {token}`
+`Authorization: Bearer {token}`
 
 #### res
 
@@ -76,7 +76,7 @@ header
 #### req
 
 header
-`authorization: bearer {token}`
+`Authorization: Bearer {token}`
 
 #### res
 
@@ -106,7 +106,7 @@ header
 #### req
 
 header
-`authorization: bearer {token}`
+`Authorization: Bearer {token}`
 
 #### res
 
@@ -193,7 +193,7 @@ header
 #### req
 
 header
-`authorization: bearer {token}`
+`Authorization: Bearer {token}`
 
 **위에 res 그대로**
 
@@ -214,7 +214,7 @@ header
 #### req
 
 header
-`authorization: bearer {token}`
+`Authorization: Bearer {token}`
 
 #### res
 
@@ -244,7 +244,7 @@ header
 #### req
 
 header
-`authorization: bearer {token}`
+`Authorization: Bearer {token}`
 
 #### res
 
