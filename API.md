@@ -8,7 +8,8 @@ query params
 `code`
 
 ##### res
-200 ok
+
+200 Ok
 ```json
 {
     name: 
@@ -18,7 +19,7 @@ query params
 }
 ```
 
-400 bad request
+400 Bad Request
 ```json
 {
     "timestamp": "2021-05-12T08:17:36.148+00:00",
@@ -34,9 +35,9 @@ query params
 
 
 
-### get 로그아웃
+### 로그아웃 요청
 
-`ip/logout`
+`GET ip/logout`
 
 #### req
 
@@ -46,7 +47,19 @@ header
 
 #### res
 
-200ok
+200 Ok
+
+401 Unauthorized
+```json
+{
+    "timestamp": "2021-05-12T08:20:59.720+00:00",
+    "status": 401,
+    "error": "Unauthorized",
+    "message": "유효하지 않은 토큰입니다.",
+    "path": "/logout"
+}
+```
+
 
 
 
@@ -54,12 +67,13 @@ header
 
 
 
-### get 선수목록
+### 팀 별 선수목록 요청
 
-`ip/members/{teamName}`
+`GET ip/members/{teamName}`
 
 #### res
 
+200 Ok
 ```json
 [
     {
@@ -75,23 +89,36 @@ header
 ]
 ```
 
+400 Bad Request
+```json
+{
+    "timestamp": "2021-05-12T08:23:31.649+00:00",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "해당 엔티티를 찾을 수 없습니다.",
+    "path": "/members/Tiger"
+}
+```
+
 
 
 ---
 
 
 
-### get 게임목록
+### 게임목록 요청
 
-`ip/games`
+`GET ip/games`
 
 #### req
 
 header
+
 `Authorization: Bearer {token}`
 
 #### res
 
+200 Ok
 ```json
 [
     {
@@ -105,23 +132,35 @@ header
 ]
 ```
 
+401 Unauthorized
+```json
+{
+    "timestamp": "2021-05-12T08:20:59.720+00:00",
+    "status": 401,
+    "error": "Unauthorized",
+    "message": "유효하지 않은 토큰입니다.",
+    "path": "/logout"
+}
+```
 
 
 ---
 
 
 
-### get 게임 시작
+### 게임 시작 요청
 
-`ip/games/{teamName}`
+`POST ip/games/{teamName}`
 
 #### req
 
 header
+
 `Authorization: Bearer {token}`
 
 #### res
 
+200 Ok
 ```json
 {
     playTeam: captin,
@@ -134,26 +173,70 @@ header
 	secondBase: false,
 	thirdBase: true
     },
-    후공homeTeam: {
-	teamName: captin,
+    offenceTeam: {
+	teamName: captin(away team의 선공),
 	score: 1
-	pitcher: {
-	    name: 최동원,
-	    pit: 39
-	},
 	hitter: {
 	    name: 류현진,
 	    AVG: 0.312,
 	    TPA: 2,
 	    hits(안타): 1
-	},
-	isOffense: true
+	}
     },
-    선공awayTeam: {	},
+    defenseTeam: {
+        teamName: Marvel(home team의 후공),
+	score: 5
+	pitcher: {
+	    name: 최동원,
+	    pit: 39
+	}
+    },
     story: [볼(오래됨), 스트라이크]
 }
+```
+
+400 Bad Request
+```json
+{
+    "timestamp": "2021-05-12T08:23:31.649+00:00",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "해당 엔티티를 찾을 수 없습니다.",
+    "path": "/members/Tiger"
+}
+```
+
+401 Unauthorized
+```json
+{
+    "timestamp": "2021-05-12T08:20:59.720+00:00",
+    "status": 401,
+    "error": "Unauthorized",
+    "message": "유효하지 않은 토큰입니다.",
+    "path": "/logout"
+}
+```
+
+#### 경기 중 406 (구현 중)
 
 
+
+---
+
+
+
+### 투구(pitch) 요청
+
+`PATCH ip/games` (공수 교대 X)
+`POST ip/games` (공수 교대 O)
+
+#### req
+
+header
+
+`Authorization: Bearer {token}`
+
+body
 
 {
     playTeam: captin,
@@ -167,7 +250,7 @@ header
 	thirdBase: true
     },
     offenceTeam: {
-	teamName: captin,
+	teamName: captin(away team의 선공),
 	score: 1
 	hitter: {
 	    name: 류현진,
@@ -177,7 +260,43 @@ header
 	}
     },
     defenseTeam: {
-        teamName: Marvel,
+        teamName: Marvel(home team의 후공),
+	score: 5
+	pitcher: {
+	    name: 최동원,
+	    pit: 39
+	}
+    },
+    story: [볼(오래됨), 스트라이크]
+}
+
+#### res
+
+200 Ok
+```json
+{
+    playTeam: captin,
+    roundInfo: {
+        round: 2,
+	strike: 1,
+	ball: 2,
+	out: 1,
+	firstBase: true,
+	secondBase: false,
+	thirdBase: true
+    },
+    offenceTeam: {
+	teamName: captin(away team의 선공),
+	score: 1
+	hitter: {
+	    name: 류현진,
+	    AVG: 0.312,
+	    TPA: 2,
+	    hits(안타): 1
+	}
+    },
+    defenseTeam: {
+        teamName: Marvel(home team의 후공),
 	score: 5
 	pitcher: {
 	    name: 최동원,
@@ -188,30 +307,28 @@ header
 }
 ```
 
-### error
+400 Bad Request
+```json
+{
+    "timestamp": "2021-05-12T08:23:31.649+00:00",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "해당 엔티티를 찾을 수 없습니다.",
+    "path": "/members/Tiger"
+}
+```
 
-#### 경기 중 406
+401 Unauthorized
+```json
+{
+    "timestamp": "2021-05-12T08:20:59.720+00:00",
+    "status": 401,
+    "error": "Unauthorized",
+    "message": "유효하지 않은 토큰입니다.",
+    "path": "/logout"
+}
+```
 
-
-
----
-
-
-
-### patch 게임 진행
-
-`ip/games`
-
-#### req
-
-header
-`Authorization: Bearer {token}`
-
-**위에 res 그대로**
-
-#### res
-
-200코드나 에러
 
 
 
@@ -219,13 +336,14 @@ header
 
 
 
-#### get 스코어
+#### 게임의 스코어 요청
 
-`ip/games/scores`
+`GET ip/games/scores`
 
 #### req
 
 header
+
 `Authorization: Bearer {token}`
 
 #### res
@@ -243,19 +361,40 @@ header
 }
 ```
 
+400 Bad Request
+```json
+{
+    "timestamp": "2021-05-12T08:23:31.649+00:00",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "해당 엔티티를 찾을 수 없습니다.",
+    "path": "/members/Tiger"
+}
+```
 
+401 Unauthorized
+```json
+{
+    "timestamp": "2021-05-12T08:20:59.720+00:00",
+    "status": 401,
+    "error": "Unauthorized",
+    "message": "유효하지 않은 토큰입니다.",
+    "path": "/logout"
+}
+```
 
 ---
 
 
 
-### get 멤버 별 스코어
+### 팀 별 모든 멤버의 스코어
 
-`ip/games/scores/{teamName}`
+`GET ip/games/scores/{teamName}`
 
 #### req
 
 header
+
 `Authorization: Bearer {token}`
 
 #### res
@@ -279,4 +418,25 @@ header
 ]
 ```
 
+400 Bad Request
+```json
+{
+    "timestamp": "2021-05-12T08:23:31.649+00:00",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "해당 엔티티를 찾을 수 없습니다.",
+    "path": "/members/Tiger"
+}
+```
+
+401 Unauthorized
+```json
+{
+    "timestamp": "2021-05-12T08:20:59.720+00:00",
+    "status": 401,
+    "error": "Unauthorized",
+    "message": "유효하지 않은 토큰입니다.",
+    "path": "/logout"
+}
+```
 
