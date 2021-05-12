@@ -1,13 +1,13 @@
-### post 로그인
+### 로그인 요청
 
-`ip/login?code=12345`
+post `ip/login?code={asdf3421}`
 
 ##### req
-
-code
+query params
+`code`
 
 ##### res
-
+200 ok
 ```json
 {
     name: 
@@ -17,6 +17,16 @@ code
 }
 ```
 
+400 bad request
+```json
+{
+    "timestamp": "2021-05-12T08:17:36.148+00:00",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "OAuth 인증에 실패 했습니다.",
+    "path": "/login"
+}
+```
 
 
 ---
