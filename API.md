@@ -1,6 +1,6 @@
 ### 로그인 요청
 
-post `ip/login?code={asdf3421}`
+`POST ip/login?code={asdf3421}`
 
 ##### req
 query params
