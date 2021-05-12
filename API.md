@@ -12,10 +12,10 @@ query params
 200 Ok
 ```json
 {
-    name: Jeong In Ho,
-    email: derosatam76@gmail.com,
-    userId: eNoLJ,
-    token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE2MjA2OTc3MjAsInVzZXJJZCI6ImVOb0xKIn0.Pv8Lfs90B7LRyCqKrob3RGjDtMgAk9ahdB8pRM1MY9Q
+    "name": "Jeong In Ho",
+    "email": "derosatam76@gmail.com",
+    "userId": "eNoLJ",
+    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE2MjA2OTc3MjAsInVzZXJJZCI6ImVOb0xKIn0.Pv8Lfs90B7LRyCqKrob3RGjDtMgAk9ahdB8pRM1MY9Q"
 }
 ```
 
@@ -77,14 +77,14 @@ header
 ```json
 [
     {
-        id: 1,
-        name: 김광진,
-        AVG: 0.32
+        "id": 1,
+        "name": "김광진",
+        "AVG": 0.32
     },
     {
-        id: 2,
-	name: 류현진,
-	AVG: 0.33
+        "id": 2,
+	"name": "류현진",
+	"AVG": 0.33
     }
 ]
 ```
@@ -122,12 +122,12 @@ header
 ```json
 [
     {
-	homeTeamName: marvel,
-	awayTeamName: tigers
+	"homeTeamName": "marvel",
+	"awayTeamName": "tigers"
     },
     {
-	homeTeamName: tigers,
-	awayTeamName: twins
+	"homeTeamName": "tigers",
+	"awayTeamName": "twins"
     }
 ]
 ```
@@ -163,35 +163,35 @@ header
 200 Ok
 ```json
 {
-    playTeam: captin,
-    roundInfo: {
-        round: 2,
-	strike: 1,
-	ball: 2,
-	out: 1,
-	firstBase: true,
-	secondBase: false,
-	thirdBase: true
+    "playTeam": "captin",
+    "roundInfo": {
+        "round": 2,
+	"strike": 1,
+	"ball": 2,
+	"out": 1,
+	"firstBase": true,
+	"secondBase": false,
+	"thirdBase": true
     },
-    offenceTeam: {
-	teamName: captin(away team의 선공),
-	score: 1
-	hitter: {
-	    name: 류현진,
-	    AVG: 0.312,
-	    TPA: 2,
-	    hits(안타): 1
+    "offenceTeam": {
+	"teamName": "captin(away team의 선공)",
+	"score": 1
+	"hitter": {
+	    "name": "류현진",
+	    "AVG(타율)": 0.312,
+	    "TPA(타석)": 2,
+	    "hits(안타)": 1
 	}
     },
-    defenseTeam: {
-        teamName: Marvel(home team의 후공),
-	score: 5
-	pitcher: {
-	    name: 최동원,
-	    pit: 39
+    "defenseTeam": {
+        "teamName": "Marvel(home team의 후공)",
+	"score": 5
+	"pitcher": {
+	    "name": "최동원",
+	    "pit(투구)": 39
 	}
     },
-    story: [볼(오래됨), 스트라이크]
+    "story": ["볼(오래됨)", "스트라이크"]
 }
 ```
 
@@ -237,73 +237,74 @@ header
 `Authorization: Bearer {token}`
 
 body
-
+```json
 {
-    playTeam: captin,
-    roundInfo: {
-        round: 2,
-	strike: 1,
-	ball: 2,
-	out: 1,
-	firstBase: true,
-	secondBase: false,
-	thirdBase: true
+    "playTeam": "captin",
+    "roundInfo": {
+        "round": 2,
+	"strike": 1,
+	"ball": 2,
+	"out": 1,
+	"firstBase": true,
+	"secondBase": false,
+	"thirdBase": true
     },
-    offenceTeam: {
-	teamName: captin(away team의 선공),
-	score: 1
-	hitter: {
-	    name: 류현진,
-	    AVG: 0.312,
-	    TPA: 2,
-	    hits(안타): 1
+    "offenceTeam": {
+	"teamName": "captin",
+	"score": 1
+	"hitter": {
+	    "name": "류현진",
+	    "AVG": 0.312,
+	    "TPA": 2,
+	    "hits": 1
 	}
     },
-    defenseTeam: {
-        teamName: Marvel(home team의 후공),
-	score: 5
-	pitcher: {
-	    name: 최동원,
-	    pit: 39
+    "defenseTeam": {
+        "teamName": "Marvel",
+	"score": 5
+	"pitcher": {
+	    "name": "최동원",
+	    "pit": 39
 	}
     },
-    story: [볼(오래됨), 스트라이크]
+    "story": ["볼", "스트라이크"]
 }
+```
 
 #### res
 
 200 Ok
 ```json
 {
-    playTeam: captin,
-    roundInfo: {
-        round: 2,
-	strike: 1,
-	ball: 2,
-	out: 1,
-	firstBase: true,
-	secondBase: false,
-	thirdBase: true
+    "playTeam": "captin",
+    "roundInfo": {
+        "round": 2,
+	"strike": 1,
+	"ball": 2,
+	"out": 1,
+	"firstBase": true,
+	"secondBase": false,
+	"thirdBase": true
     },
-    offenceTeam: {
-	teamName: captin(away team의 선공),
-	score: 1
-	hitter: {
-	    name: 류현진,
-	    AVG: 0.312,
-	    TPA: 2,
-	    hits(안타): 1
+    "offenceTeam": {
+	"teamName": "captin",
+	"score": 1
+	"hitter": {
+	    "name": 류현진,
+	    "AVG": 0.312,
+	    "TPA": 2,
+	    "hits": 1
 	}
     },
-    defenseTeam: {
-        teamName: Marvel(home team의 후공),
-	score: 5
-	pitcher: {
-	    name: 최동원,
-	    pit: 39
+    "defenseTeam": {
+        "teamName": "Marvel",
+	"score": 5
+	"pitcher": {
+	    "name": "최동원",
+	    "pit": 39
 	}
     },
-    story: [볼(오래됨), 스트라이크]
+    "story": ["볼", "스트라이크"]
 }
 ```
 
@@ -350,13 +351,13 @@ header
 
 ```json
 {
-    homeTeam: {
-	teamName: marvel,
-	scores: [1, 0, 0, 0]
+    "homeTeam": {
+	"teamName": "marvel",
+	"scores": [1, 0, 0, 0]
     },
-    awayTeam: {
-	teamName: captin,
-	scores: [1, 2, 2]
+    "awayTeam": {
+	"teamName": "captin",
+	"scores": [1, 2, 2]
     },
 }
 ```
@@ -402,18 +403,18 @@ header
 ```json
 [
     {
-	id: 1,
-	name: 김광진,
-	TPA(타석): 1,
-	hits: 1,
-	out: 0
+	"id": 1,
+	"name": 김광진,
+	"TPA": 1,
+	"hits": 1,
+	"out": 0
     },
     {
-	id: 2,
-	name: 류현진,
-	TPA(타석): 1,
-	hits: 0,
-	out: 1
+	"id": 2,
+	"name": 류현진,
+	"TPA": 1,
+	"hits": 0,
+	"out": 1
     }
 ]
 ```
