@@ -12,10 +12,10 @@ query params
 200 Ok
 ```json
 {
-    name: 
-    email:
-    userId:
-    token:
+    name: Jeong In Ho,
+    email: derosatam76@gmail.com,
+    userId: eNoLJ,
+    token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE2MjA2OTc3MjAsInVzZXJJZCI6ImVOb0xKIn0.Pv8Lfs90B7LRyCqKrob3RGjDtMgAk9ahdB8pRM1MY9Q
 }
 ```
 
